@@ -1,11 +1,9 @@
 // 1: one officer, four jobs. 2: records scattered over three places. 3: day 26 to 30, and the reply in the cupboard.
 import { Group, type Mesh } from 'three'
 import { C, Paper, person, sheet, textSign, type V3 } from '../../engine/kit'
-import { StoryBase, type Shot } from '../../shell/story'
+import { desk, room, StoryBase, type Shot } from '../../shell/story'
 import { calendar, fileBox, page } from './parts'
 
-const room = (k: Paper, w = 10) => k.box(w, .4, 7, C.sand, [0, -.4, 0], [0, 0, 0], .15).box(w, 4.6, .2, C.yellowSoft, [0, 0, -3])
-const desk = (k: Paper, [x, , z]: V3, w = 3.2) => k.box(w, .12, 1.4, C.brownMid, [x, .92, z]).box(.14, .92, 1.2, C.brown, [x - w / 2 + .15, 0, z]).box(.14, .92, 1.2, C.brown, [x + w / 2 - .15, 0, z])
 
 export class RtiStory extends StoryBase {
   private officer = person({ top: C.white, bottom: C.brownMid })

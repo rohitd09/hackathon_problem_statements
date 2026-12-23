@@ -1,12 +1,15 @@
 // Base for story scenes. Build every prop in its final pose; each shot then animates towards that pose.
 import { Color, Group, Object3D, Quaternion, Scene, Vector3 } from 'three'
 import gsap from 'gsap'
-import { C, addLights, disposeTree, type Lights, type Person } from '../engine/kit'
+import { C, addLights, disposeTree, type Lights, type Paper, type Person, type V3 } from '../engine/kit'
 import { reduced } from '../engine/prefs'
 import { background, Rig } from '../engine/stage'
 import type { Story } from './types'
 
 const GAP = 60
+export const room = (k: Paper, w = 10) => k.box(w, .4, 7, C.sand, [0, -.4, 0], [0, 0, 0], .15).box(w, 4.6, .2, C.yellowSoft, [0, 0, -3])
+export const ground = (k: Paper, w = 14, d = 9) => k.box(w, .5, d, C.sand, [0, -.5, 0], [0, 0, 0], .2).box(w - .4, .06, d - .4, C.yellowSoft, [0, -.02, 0], [0, 0, 0], .02)
+export const desk = (k: Paper, [x, y, z]: V3, w = 3.2) => k.box(w, .12, 1.4, C.brownMid, [x, y + .92, z]).box(.14, .92, 1.2, C.brown, [x - w / 2 + .15, y, z]).box(.14, .92, 1.2, C.brown, [x + w / 2 - .15, y, z])
 export type Shot = (tl: gsap.core.Timeline) => void
 export abstract class StoryBase implements Story {
   scene = new Scene()
