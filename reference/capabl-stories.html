@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capabl problem statements</title>
+<meta name="claude:search" content="Nine agentic AI problem statements for students, shown as illustrated cards under College, Government and Community. Clicking a card opens a short story about what people face today, plus the agent, RAG and tools students would build. Bold yellow, white and red poster look. Also a project idea gallery, story cards, or capstone brief.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1f1311);--ink:light-dark(#2a1512,#fbeee6);--card:light-dark(#fff,#2f1d19);--soft:light-dark(#6b4a43,#d9bdb2);--red:#d3221a;--link:light-dark(#c01c15,#ffcc00);--yel:#fc0;--redband:light-dark(#d3221a,#8c1711);--line:light-dark(#f0dcae,#4a302a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+body:has(dialog[open]){overflow:hidden}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.12;text-wrap:balance}
+.band{padding:clamp(36px,5vw,68px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+svg{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--yel);color:#2a1512}
+header .in{padding:clamp(24px,3.5vw,44px) 0 8px;width:min(1240px,100% - max(10vw,32px))}
+.brand{font-weight:700;font-size:20px}
+h1{font-size:clamp(32px,4.8vw,52px);font-weight:700;max-width:17em;margin:18px 0 12px;line-height:1.05}
+header p{max-width:60ch}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+nav a{background:#fff;color:#2a1512;text-decoration:none;font-weight:600;padding:10px 20px;min-height:44px;border-radius:6px}
+nav a:hover{background:#d3221a;color:#fff}
+.sky{width:100%;height:clamp(210px,29vw,370px)}
+</style>
+<header><div class="in">
+<div class="brand">Capabl</div>
+<h1>Nine problems worth building for</h1>
+<p>Each card is a problem statement for an AI agent with RAG and tool calling. Open one to read what the people in it are dealing with today.</p>
+<nav aria-label="Categories"><a href="#college">College</a><a href="#government">Government</a><a href="#community">Community</a></nav></div>
+<svg class="sky" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A college, a government office and a village home standing side by side">
+<circle cx="735" cy="80" r="54" fill="#fff"/>
+<path d="M0 220Q180 150 380 205T760 190T1200 180V300H0z" fill="#ffdd55"/>
+<path d="M0 262H1200V300H0z" fill="#d3221a"/>
+<g><path d="M60 262V190h90v72z" fill="#fff"/><path d="M126 262V190h24v72z" fill="#f3dfa0"/><path d="M76 206h16v18H76zM102 206h16v18h-16zM76 234h16v18H76zM102 234h16v18h-16z" fill="#d3221a"/></g>
+<g><path d="M310 262V160h200v102z" fill="#fff"/><path d="M466 160h44v102h-44z" fill="#f3dfa0"/><path d="M376 262V112h68v150z" fill="#fff"/><path d="M424 112h20v150h-20z" fill="#f3dfa0"/><path d="M364 114l46-42 46 42z" fill="#d3221a"/><path d="M410 72l46 42h-26z" fill="#a51610"/><circle cx="406" cy="140" r="15" fill="#fc0"/><path d="M406 131v9h7" stroke="#2a1512" stroke-width="3" fill="none"/><path d="M394 262v-46q12-16 24 0v46z" fill="#2a1512"/><path d="M326 180h14v22h-14zM350 180h14v22h-14zM326 220h14v22h-14zM350 220h14v22h-14zM456 180h14v22h-14zM482 180h14v22h-14zM456 220h14v22h-14zM482 220h14v22h-14z" fill="#d3221a"/></g>
+<g><path d="M545 262v-82h190v82z" fill="#fff"/><path d="M535 182h210v-14H535z" fill="#a51610"/><path d="M590 168q50-92 100 0z" fill="#d3221a"/><path d="M650 124q28 10 40 44h-24z" fill="#a51610"/><path d="M640 122V80" stroke="#2a1512" stroke-width="4"/><path d="M642 80h30l-8 9 8 9h-30z" fill="#d3221a"/><path d="M560 192h14v70h-14zM592 192h14v70h-14zM674 192h14v70h-14zM706 192h14v70h-14z" fill="#f3dfa0"/><path d="M622 262v-54h36v54z" fill="#2a1512"/><path d="M530 262h220v-8H530z" fill="#f3dfa0"/></g>
+<g><path d="M790 262v-62h106v62z" fill="#fff"/><path d="M866 200h30v62h-30z" fill="#f3dfa0"/><path d="M772 206l70-52 72 52z" fill="#d3221a"/><path d="M842 154l72 52h-34z" fill="#a51610"/><path d="M828 262v-40h26v40z" fill="#2a1512"/><path d="M936 262V180h12v82z" fill="#2a1512"/><circle cx="942" cy="160" r="40" fill="#a51610"/><circle cx="932" cy="150" r="32" fill="#d3221a"/></g>
+<g><path d="M1040 262v-50h90v50z" fill="#fff"/><path d="M1026 216l58-40 60 40z" fill="#a51610"/><path d="M1072 262v-32h24v32z" fill="#2a1512"/></g>
+<g><path d="M212 262v-60h10v60z" fill="#2a1512"/><circle cx="217" cy="180" r="34" fill="#a51610"/><circle cx="209" cy="172" r="27" fill="#d3221a"/></g>
+<g fill="#2a1512"><circle cx="528" cy="222" r="9"/><path d="M516 270v-24q12-20 24 0v24z"/><circle cx="764" cy="226" r="9"/><path d="M752 272v-24q12-20 24 0v24z"/><circle cx="288" cy="224" r="9"/><path d="M276 270v-24q12-20 24 0v24z"/></g>
+</svg></header>
+
+<style>
+section h2{font-size:clamp(28px,3.6vw,42px);font-weight:700}
+section .in>p{margin:8px 0 26px;max-width:62ch}
+.gov{background:var(--redband);color:#fff}.com{background:var(--yel);color:#2a1512}
+.gov :focus-visible{outline-color:#fff}.com :focus-visible{outline-color:#2a1512}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px}
+.card{display:flex;flex-direction:column;text-align:left;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 0 0 1px var(--line);transition:transform .18s}
+.card:hover{transform:translateY(-5px)}
+.card svg{width:100%;height:auto}
+.card span{display:block}
+.tx{padding:18px 20px 20px;display:flex!important;flex-direction:column;gap:8px;flex:1}
+.tt{font-weight:700;font-size:20px;line-height:1.2}
+.go{margin-top:auto;padding-top:8px;font-weight:600;color:var(--link)}
+.card:hover .go{text-decoration:underline;text-underline-offset:4px}
+footer{background:var(--bg)}footer p{color:var(--soft);font-size:15px;max-width:70ch}
+</style>
+<main>
+<section class="band" id="college"><div class="in"><h2>College</h2><p>Students, mentors and staff who lose time to work that repeats every semester.</p><div class="grid" data-c="College"></div></div></section>
+<section class="band gov" id="government"><div class="in"><h2>Government</h2><p>Officers with fixed deadlines and scattered records, and the citizens waiting on them.</p><div class="grid" data-c="Government"></div></div></section>
+<section class="band com" id="community"><div class="in"><h2>Community</h2><p>Families, farmers and small NGOs who need clear answers and have few people to ask.</p><div class="grid" data-c="Community"></div></div></section>
+</main>
+<footer class="band"><div class="in"><p>The people, places and figures in these stories are fictional. They illustrate common situations and do not describe real cases.</p></div></footer>
+
+<style>
+dialog{width:min(680px,100% - 24px);max-width:none;max-height:92dvh;padding:0;border:0;border-radius:12px;background:var(--card);color:var(--ink);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgb(42 21 18/.72)}
+#body{overflow-y:auto;overscroll-behavior:contain}
+#body>svg{width:100%;height:clamp(150px,44vw,300px)}
+.st{padding:24px clamp(18px,4vw,40px) 30px}
+.st h2{font-size:clamp(26px,4vw,36px);margin:4px 0 18px}
+.st .cat{font-weight:600;color:var(--link)}
+.st>p+p{margin-top:14px}.st>p{font-size:17px;max-width:64ch}
+.st h3{font-size:19px;margin:28px 0 10px}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;border-top:3px solid var(--yel);padding-top:14px}
+dt{font-weight:700}dd{margin:0}
+.bar{display:flex;gap:8px;padding:10px 12px;background:var(--yel)}
+.bar button{min-height:44px;padding:8px 16px;border:0;border-radius:6px;background:#fff;color:#2a1512;font-weight:600;cursor:pointer}
+.bar button:hover{background:#ffeeb0}.bar #x{margin-left:auto;background:#d3221a;color:#fff}.bar #x:hover{background:#a51610}
+.bar :focus-visible{outline-color:#2a1512}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><div id="body" tabindex="-1"></div>
+<div class="bar"><button id="prev">Previous</button><button id="next">Next</button><button id="x">Close</button></div></dialog>
+
+<script>
+{
+const K='#2a1512',R='#d3221a',D='#a51610',Y='#fc0',P='#f3dfa0',W='#fff';
+const man=(x,y,c)=>`<circle cx="${x}" cy="${y-46}" r="10" fill="${K}"/><path d="M${x-14} ${y}v-22q14-22 28 0v22z" fill="${c}"/>`;
+const page=(x,y,w,h)=>`<path d="M${x} ${y}h${w}v${h}h-${w}z" fill="${W}"/><path d="M${x+8} ${y+12}h${w-24}M${x+8} ${y+22}h${w-16}M${x+8} ${y+32}h${w-20}" stroke="${P}" stroke-width="4"/>`;
+const art=(bg,floor,s)=>`<svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 0h320v160H0z" fill="${bg}"/><path d="M0 132h320v28H0z" fill="${floor}"/>${s}</svg>`;
+const A=[
+{c:'College',t:'Student support desk',p:'Students wait days for answers and certificates because every query passes through a few overloaded staff.',
+ a:art(Y,D,`<path d="M206 132V38h92v94z" fill="${W}"/><path d="M200 38h104l-8-16h-88z" fill="${R}"/><path d="M220 52h64v40h-64z" fill="${K}"/><circle cx="252" cy="70" r="9" fill="${P}"/><path d="M238 92q14-20 28 0z" fill="${R}"/><path d="M206 92h92v8h-92z" fill="${P}"/>`+man(182,140,R)+man(146,140,W)+man(110,140,D)+man(74,140,W)+man(38,140,R)),
+ s:['Sneha needs a bonafide certificate for her education loan. The bank wants it by Friday. On Monday she stands in line for 40 minutes and learns she needs a form from another counter. That counter closes at one.','On Tuesday she asks the class WhatsApp group how long it takes. She gets four different answers. Someone shares a circular from 2023.','Behind the glass, Prakash has answered the same exam fee question 31 times since morning. Sneha\'s form is somewhere in the pile to his left. He knows it is urgent, because all of them say urgent. On Friday evening the certificate is ready. The bank closed at four.'],
+ b:['Answers queries, raises requests and follows up until they close','Regulations, circulars, fee rules and exam notices','Student records, ticketing, certificate generator, WhatsApp']},
+{c:'College',t:'Early academic support',p:'Mentors find out a student is struggling only after the exam results, when there is little left to change.',
+ a:art(Y,D,`<path d="M40 20h140v96H40z" fill="${W}"/><path d="M54 40l28 8 26 14 26 10 30 28" stroke="${R}" stroke-width="6" fill="none"/><path d="M54 104h112" stroke="${P}" stroke-width="4"/><path d="M206 100h88v8h-88zM214 108h8v32h-8zM278 108h8v32h-8z" fill="${K}"/><path d="M230 132V92h40v40h-8v-24h-24v24z" fill="${R}"/>`+man(120,144,K)),
+ s:['Vikram sat in the second row in August. By September he had moved to the back. In October he missed nine classes, spread over five subjects, so no single teacher thought much of it.','His mentor, Dr. Lakshmi, looks after 42 students. The attendance is in one system, the internal marks in another, and the lab record is in a register. She means to put them together every month. This month she had two inspections and a conference.','The results come out in January. Vikram has failed three papers. When she calls him in, he says he got lost in week four and was too embarrassed to ask. She checks the register. Week four is where the absences begin.'],
+ b:['Spots risk signals, suggests a support plan and tracks progress. Only the mentor sees the flags','Syllabus, course material and past intervention notes','Attendance and marks data, meeting scheduler, practice quiz generator']},
+{c:'College',t:'Placement preparation',p:'One placement cell prepares hundreds of students with the same generic advice, whatever role they want.',
+ a:art(Y,D,`<path d="M96 40h128v80H96z" fill="${K}"/><path d="M104 48h112v64H104z" fill="${W}"/><path d="M114 60h40M122 72h56M122 84h34M114 96h22" stroke="${R}" stroke-width="5"/><path d="M80 120h160l10 12H70z" fill="${P}"/>`+page(24,52,54,72)+page(250,36,54,72)+`<circle cx="277" cy="92" r="11" fill="${R}"/><path d="M272 87l10 10M282 87l-10 10" stroke="${W}" stroke-width="3"/>`),
+ s:['Aditya has applied to 27 companies with the same resume. He has heard back from three. He solves coding problems every night because everyone in the hostel does, though the role he wants is in data analysis.','The placement officer, Mr. Thomas, has 640 final-year students and one assistant. His mock interviews are booked until the week after the first company arrives. He sends everyone the same PDF of 100 common questions.','In the interview, Aditya is asked to explain a drop in a sales chart. He has never practised that. On the bus home he learns that a senior was asked the same question last year. She had written it all down in a form nobody opened.'],
+ b:['Compares a student with a role, builds a plan and runs mock interviews','Job descriptions, past interview experiences and course content','Resume parser, coding test runner, calendar, progress tracker']},
+{c:'Government',t:'Grievance resolution',p:'Civic complaints arrive on many channels, get duplicated or misrouted, and citizens never learn what happened.',
+ a:art(Y,'#6b4a43',`<path d="M250 140V34h-40" stroke="${K}" stroke-width="7" fill="none"/><path d="M194 32h30v10h-30z" fill="${D}"/><path d="M20 132V60h54v72zM84 132V80h44v52z" fill="${W}"/><path d="M30 72h12v14H30zM52 72h12v14H52zM30 98h12v14H30zM52 98h12v14H52zM96 92h10v12H96z" fill="${R}"/><ellipse cx="168" cy="147" rx="46" ry="9" fill="${K}"/><ellipse cx="164" cy="148" rx="30" ry="5" fill="${P}"/>`+man(284,146,R)),
+ s:['The streetlight outside Farida\'s building has been out for seven weeks. Below it is a pothole that fills when it rains. She has complained on the app, by phone, and once in person. She has three reference numbers.','At the ward office, Suresh opens 214 new complaints. At least 30 are about the same light, each worded differently. The pothole went to the electrical department because the complaint mentioned a light. Electrical closed it as "not ours".','On Thursday night a delivery rider goes down in the dark. He is bruised, and his phone is broken. Farida opens the app to report it. Her first complaint says "Resolved".'],
+ b:['Classifies complaints, merges duplicates, routes them and escalates delays','Department rules, service timelines and resolved cases','Maps, ticketing, image analysis, SMS updates']},
+{c:'Government',t:'RTI response assistant',p:'Information officers search years of files by hand to answer RTI requests before a legal deadline.',
+ a:art(Y,D,[0,1,2,3,4].map(i=>`<path d="M${36+i%2*8} ${112-i*20}h96v18h-96z" fill="${[R,W,D,P,R][i]}"/><path d="M${46+i%2*8} ${121-i*20}h30" stroke="${K}" stroke-width="3"/>`).join('')+`<path d="M186 34h100v92H186z" fill="${W}"/><path d="M186 34h100v22H186z" fill="${R}"/>${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>`<path d="M${196+i%4*22} ${64+(i>>2)*20}h14v12h-14z" fill="${i<10?P:R}"/>`).join('')}`),
+ s:['Mr. Deshmukh is a Public Information Officer. He is also in charge of stores, two pending audits and the office generator. The RTI request on his desk has 14 questions about road repairs over six years.','Three of the questions can be answered from a spreadsheet. The rest are in files. Some are in the record room, some went to another division when the department was split, and one is with an officer who is on leave.','On day 26 of 30 he finds the contractor list. It carries home addresses and phone numbers that have to be blacked out by hand. He sends a partial reply on the last day. The applicant files an appeal. In the same cupboard is a reply from 2022 that answers nine of the same questions.'],
+ b:['Splits the request, finds records and drafts a reply for the officer to sign','RTI Act, past decisions and department records','Document search, personal data redaction, deadline tracker']},
+{c:'Government',t:'Gram panchayat planning',p:'Villages miss funding because meeting decisions, scheme rules and budgets never come together in one plan.',
+ a:art(Y,R,`<path d="M66 132V70h16v62z" fill="${K}"/><circle cx="74" cy="48" r="40" fill="${D}"/><circle cx="62" cy="40" r="30" fill="${R}"/><path d="M208 40h88v58h-88z" fill="${W}"/><path d="M218 54h50M218 66h66M218 78h36" stroke="${R}" stroke-width="5"/><path d="M216 98h7v40h-7zM281 98h7v40h-7z" fill="${K}"/>`+man(124,146,W)+man(156,150,K)+man(188,146,W)),
+ s:['At the gram sabha, 60 people agree on one thing. The school needs a working toilet block before June. Kavita, the panchayat secretary, writes it in the register along with 22 other requests.','She serves two villages. That evening she looks for a scheme that could pay for it. The guidelines run to 90 pages in English, and an amendment has changed the cost limit. She calls the block office twice. The line is busy, then it is lunch.','She submits the plan with the old limit. It comes back in March with one line of remarks. By the time she corrects it, the funds for the year are committed. In June the school opens. The older girls still go home at noon.'],
+ b:['Turns meeting notes into proposals, matches funding and tracks work','Scheme guidelines, past plans and meeting records','Speech to text, budget calculator, maps, report generator']},
+{c:'Community',t:'Welfare scheme navigator',p:'Families miss benefits they qualify for because the rules are scattered and hard to understand.',
+ a:art(R,D,`<path d="M40 136V78h96v58z" fill="${W}"/><path d="M26 82l62-48 62 48z" fill="${Y}"/><path d="M76 136v-36h24v36z" fill="${K}"/>`+page(206,20,60,76)+page(232,38,60,76)+`<circle cx="264" cy="98" r="14" fill="${Y}"/><path d="M259 94q5-8 10-1t-5 8v2M264 107v2" stroke="${K}" stroke-width="3" fill="none"/>`+man(174,146,Y)),
+ s:['Salma stitches blouses at home and has two daughters in school. A neighbour says there is a scholarship. Another says it ended. A man near the bus stand offers to fill in the form for 500 rupees.','She takes a day off, which costs her a day\'s income, and goes to the service centre. She is told her income certificate has expired. She renews it and returns eleven days later. Now the name on the bank passbook does not match the one on her Aadhaar.','Nobody has told her about the second scheme, for which she already has every document. She finds out in April, from a poster. The last date was in February.'],
+ b:['Asks simple questions by voice, checks eligibility and guides the application','Central and state scheme documents','Eligibility engine, document checklist, translation, reminders']},
+{c:'Community',t:'Farmer advisory',p:'Small farmers make urgent crop decisions on guesswork because expert advice comes late or not at all.',
+ a:art(R,K,`<circle cx="262" cy="42" r="24" fill="${Y}"/>`+[40,90,140,190].map((x,i)=>`<path d="M${x} 136V70" stroke="${W}" stroke-width="5"/><path d="M${x} 104q-26-4-28-28 26 2 28 28zM${x} 88q26-4 28-28-26 2-28 28z" fill="${i%2?P:Y}"/><circle cx="${x-14}" cy="90" r="4" fill="${D}"/><circle cx="${x+15}" cy="74" r="4" fill="${D}"/>`).join('')+man(252,148,W)),
+ s:['Basavaraj finds brown spots on his tomato leaves on a Sunday morning. By evening they are on the next row. He has two acres and a loan due after the harvest.','He sends a photo to his nephew, who sends back a video about a different crop. The extension officer covers 19 villages and says he can come on Thursday. The dealer in town looks at the photo for a few seconds and sells him two bottles.','He sprays on Monday afternoon. It rains on Monday night, as the forecast had said it would. By Thursday a third of the crop is gone. The officer turns a leaf over and names the disease. The spray was meant for insects.'],
+ b:['Combines crop stage, weather and symptoms, and sends unclear cases to an expert','Agricultural university advisories and pest guides','Weather API, market prices, image analysis, voice calls']},
+{c:'Community',t:'NGO operations',p:'Small NGOs spend their scarce hours on proposals and donor reports, and still miss grants that fit them.',
+ a:art(R,D,`<path d="M30 132V84h60v48zM52 84V44h54v40z" fill="${P}"/><path d="M54 84h12v18H54zM73 44h12v16H73z" fill="${Y}"/><path d="M150 96h140v10H150zM160 106h8v36h-8zM272 106h8v36h-8z" fill="${K}"/><path d="M196 58h56v38h-56z" fill="${W}"/><path d="M204 86V76h8v10zM218 86V70h8v16zM232 86V64h8v22z" fill="${R}"/>`+page(258,52,34,44)+man(134,148,Y)),
+ s:['Grace runs evening classes for 85 children with four teachers and a borrowed hall. She started this to teach. Tonight she is matching receipts to a budget line called "Other direct costs".','Three donors want three reports. Each has its own format, its own dates and its own definition of a child reached. The attendance is in notebooks. The photos are on a volunteer\'s phone, and he has moved to Pune.','At midnight she finds a grant that describes her work almost word for word. It asks for two years of impact data and closes in 36 hours. She has the data. It is in the notebooks. She closes the laptop, because class starts at five tomorrow and nobody has planned the lesson.'],
+ b:['Finds grants, drafts proposals and prepares donor reports','Past proposals, field reports and funder guidelines','Grant search, impact calculator, expense tracker, report builder']}
+];
+const $=i=>document.getElementById(i),dlg=$('dlg'),body=$('body');let cur=0;
+document.querySelectorAll('.grid').forEach(g=>{g.innerHTML=A.map((x,i)=>x.c===g.dataset.c?`<button class="card" data-i="${i}" aria-haspopup="dialog">${x.a}<span class="tx"><span class="tt">${x.t}</span><span>${x.p}</span><span class="go">Read the story</span></span></button>`:'').join('')});
+const show=i=>{cur=(i+A.length)%A.length;const x=A[cur];
+ body.innerHTML=`${x.a}<div class="st"><div class="cat">${x.c}</div><h2 id="dt">${x.t}</h2>${x.s.map(p=>`<p>${p}</p>`).join('')}<h3>What students build</h3><dl><dt>Agent</dt><dd>${x.b[0]}</dd><dt>RAG</dt><dd>${x.b[1]}</dd><dt>Tools</dt><dd>${x.b[2]}</dd></dl></div>`;
+ if(!dlg.open)dlg.showModal();body.scrollTop=0;body.focus({preventScroll:true})};
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)show(+b.dataset.i)});
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);$('x').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+dlg.addEventListener('close',()=>document.querySelector(`.card[data-i="${cur}"]`)?.focus());
+}
+</script>
+</body></html>
