@@ -10,7 +10,7 @@ export function toast(msg: string, tone: 'good' | 'bad' | 'info' = 'info') {
   t.innerHTML = `<span class="tone ${tone}" aria-hidden="true">${mark}</span><span></span>`
   t.lastElementChild!.textContent = msg
   t.classList.add('on'); clearTimeout(timer)
-  timer = window.setTimeout(() => t.classList.remove('on'), 3200)
+  timer = window.setTimeout(() => t.classList.remove('on'), 2600)
 }
 export function clearToast() { document.getElementById('toast')!.classList.remove('on') }
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms))
