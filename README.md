@@ -53,6 +53,6 @@ sh tests/play.sh support  # plays one game by keyboard, mouse and touch
 sh tests/full.sh          # everything, about 15 minutes
 ```
 
-`play.sh` covers support, early, placement, panchayat, welfare, farmer and ngo. Grievance and RTI have their own scripts, `tests/check.mjs` and `tests/check-rti.mjs`; `full.sh` runs all of them.
+`play.sh` covers every game except RTI, which has its own script, `tests/check-rti.mjs`. `full.sh` runs all of them.
 
 Browser tests use the Chrome installed on your computer. Contact sheets need Python with Pillow. Screenshots go to `shots/`, which Git ignores. Close other heavy programs before measuring frame rates.

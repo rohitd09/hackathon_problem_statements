@@ -1,6 +1,19 @@
 // Decide the next correct move by looking at the rules. Each function runs inside the page.
 // Returns { k } for a button, { power }, or null to wait.
 export const solvers = {
+  // Grievance is older than the shared buttons, so its controls are tagged here first.
+  grievance: g => {
+    const r = g.rules, t = g.selected, tag = (el, k) => { if (el) el.dataset.k = k; return { k } }, pin = x => tag(g.pins.get(x.reports[0]).hot.el, 'pin:' + x.reports[0])
+    if (g.host.round === 2) {
+      const p = r.plan()
+      if (p.ungrouped) return { power: 'tools' }
+      if (p.proposals.length) return { power: 'agent' }
+    }
+    if (!t || t.status === 'routed' || !r.tickets.includes(t)) return r.open[0] ? pin(r.open[0]) : null
+    const twin = r.tickets.find(x => x !== t && x.fault === t.fault)
+    if (g.merging) return twin ? pin(twin) : tag(document.querySelector('[data-m]'), 'merge')
+    return twin ? tag(document.querySelector('[data-m]'), 'merge') : tag(document.querySelector(`[data-d=${r.rule(t)}]`), 'dept')
+  },
   ngo: g => {
     const r = g.rules
     if (r.hands.length) return { k: 'hand:' + r.hands[0].child }
