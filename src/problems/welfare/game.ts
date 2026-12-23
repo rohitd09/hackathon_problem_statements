@@ -72,7 +72,7 @@ export class WelfareGame extends GameBase<Centre> {
       const ok = doc ? r.have.has(doc.id) : r.applied.has(s.id), want = r.labelled && !ok && s.id !== 'shut' && s.id !== 'renew'
       s.hot.el.innerHTML = `<span>${known ? `${ok ? '✓ ' : ''}${short}` : '?'}</span>`
       s.hot.el.classList.toggle('want', want); s.hot.el.classList.toggle('shut', known && s.id === 'shut')
-      s.hot.el.setAttribute('aria-label', `${known ? full : 'Unmarked counter'}, row ${Math.floor(s.cell / SIZE) + 1}, column ${s.cell % SIZE + 1}.${ok ? ' Done.' : ''}${s.cell === r.at ? ' You are here.' : ''}`)
+      s.hot.el.setAttribute('aria-label', `${known ? `${short}${short === full ? '' : ` counter`}` : 'Unmarked counter'}, row ${Math.floor(s.cell / SIZE) + 1}, column ${s.cell % SIZE + 1}.${ok ? ' Done.' : ''}${s.cell === r.at ? ' You are here.' : ''}`)
     }
   }
   protected live(_dt: number, changed: boolean) {

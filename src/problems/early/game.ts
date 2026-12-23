@@ -64,8 +64,8 @@ export class EarlyGame extends GameBase<ClassRoom> {
     for (const x of this.seats) {
       const { s, hot } = x, done = r.planned.has(s.name), low = (q: Rec) => s.low.includes(q)
       hot.el.classList.toggle('sel', this.who === s.name)
-      hot.el.innerHTML = `<span><b>${s.name}</b>${done ? '<em>✓ Plan set</em>' : r.joined ? records.map(q => `<em class="${low(q.id) ? 'low' : ''}">${{ classes: s.leave ? 'Leave' : 'Class', marks: 'Marks', lab: 'Lab' }[q.id]} ${low(q.id) ? '▼' : '✓'}</em>`).join('') : r.view ? `<em class="${low(r.view) ? 'low' : ''}">${this.value(s, r.view)}</em>` : ''}</span>`
-      hot.el.setAttribute('aria-label', `${s.name}. ${done ? 'Plan set.' : r.joined ? records.map(q => `${q.name} ${this.value(s, q.id, true)}.`).join(' ') : r.view ? `${records.find(q => q.id === r.view)!.name} ${this.value(s, r.view, true)}.` : 'Open a record to see more.'}`)
+      hot.el.innerHTML = `<span><b>${s.name}</b>${done ? '<em>✓ Plan set</em>' : r.joined ? ' ' + records.map(q => `<em class="${low(q.id) ? 'low' : ''}">${{ classes: s.leave ? 'Leave' : 'Class', marks: 'Marks', lab: 'Lab' }[q.id]} ${low(q.id) ? '▼' : '✓'}</em>`).join(' ') : r.view ? `<em class="${low(r.view) ? 'low' : ''}">${this.value(s, r.view)}</em>` : ''}</span>`
+      hot.el.setAttribute('aria-label', `${s.name}. ${done ? 'Plan set.' : r.joined ? `${records.map(q => `${{ classes: s.leave ? 'Leave' : 'Class', marks: 'Marks', lab: 'Lab' }[q.id]} ${low(q.id) ? '▼' : '✓'}`).join(' ')}. ${s.low.length ? `Slipping: ${records.filter(q => low(q.id)).map(q => q.name.toLowerCase()).join(' and ')}${s.leave ? ', on approved leave' : ''}.` : 'All steady.'}` : r.view ? `${records.find(q => q.id === r.view)!.name} ${this.value(s, r.view, true)}.` : 'Open a record to see more.'}`)
       if (done && !x.done) { x.done = x.mark.visible = true; this.popIn(x.mark); this.ease(x.p.head.rotation, { x: -.12 }) }
     }
   }

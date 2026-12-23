@@ -60,8 +60,8 @@ export class PlacementGame extends GameBase<Crossing> {
       const d = s.row - r.row, sunk = r.sunk.has(`${s.row}-${s.col}`), stone = r.data.stones[s.row][s.col], near = r.reach(s.row, s.col), mark = r.known && stone.good, on = plan?.[d - 1] === s.col
       s.hot.show(d > 0 && d <= AHEAD && !sunk)
       s.hot.el.classList.toggle('near', near); s.hot.el.classList.toggle('far', !near); s.hot.el.classList.toggle('good', mark)
-      s.hot.el.innerHTML = `<span>${stone.text}</span>${mark ? `<i>${on ? '✓ On plan' : '✓ In job'}</i>` : ''}`
-      s.hot.el.setAttribute('aria-label', `${stone.text}. ${near ? 'Next step.' : `${d} ${d === 1 ? 'step' : 'steps'} ahead, column ${s.col + 1} of 3.`}${mark ? (on ? ' On your plan.' : ' In the job description.') : ''}`)
+      s.hot.el.innerHTML = `<span>${stone.text}</span>${mark ? ` <i>${on ? '✓ On plan' : '✓ In job'}</i>` : ''}`
+      s.hot.el.setAttribute('aria-label', `${stone.text}${mark ? ` ✓ ${on ? 'On plan' : 'In job'}` : ''}. ${near ? 'Next step.' : `${d} ${d === 1 ? 'step' : 'steps'} ahead, column ${s.col + 1} of 3.`}`)
       if (sunk && !s.down) { s.down = true; this.ease(s.mesh.position, { y: -1.1, duration: .7 }) }
     }
     const [x, , z] = r.row < 0 ? [0, 0, 2.3] : at(r.row, r.col), p = this.me.position, y = r.row < 0 ? 0 : .08

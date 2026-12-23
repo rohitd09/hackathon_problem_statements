@@ -55,8 +55,8 @@ export class World implements View {
         const at = spots.find(s => s.id === p.id)!.at, group = landmarks[p.id]()
         group.position.set(...at); group.scale.setScalar(1.05); g.add(group)
         const world = new Vector3(...at).add(g.position).add(new Vector3([-.5, 0, .5][n], n === 1 ? 3.5 : 2.75, 0))
-        const hot = this.hot.add(world, `${p.title}. ${p.category} problem. Open`, 'mark', () => open(p.id), on => this.lift(p.id, on))
-        hot.el.innerHTML = `<b aria-hidden="true">${n + 1}</b><span aria-hidden="true">${p.title}</span>`
+        const hot = this.hot.add(world, `${n + 1}. ${p.title}. ${p.category} problem. Open`, 'mark', () => open(p.id), on => this.lift(p.id, on))
+        hot.el.innerHTML = `<b aria-hidden="true">${n + 1}</b> <span aria-hidden="true">${p.title}</span>`
         this.marks.set(p.id, { group, hot, at: world, category: name })
       })
       this.islands.push(g); this.scene.add(g)

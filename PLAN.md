@@ -1,11 +1,13 @@
 # Capabl 3D stories: plan
 
-Status: **games are on hold.** All nine problems open as text from the 3D world.
+Status: **all nine stories and games are built** on the `games` branch. See `README.md` to run, test and deploy.
 
-- Grievance resolution: 3D story and game built and tested. Switched off.
-- RTI response assistant: 3D story and game built, playthroughs pass. Final screenshots, memory and frame rate checks not finished. Switched off.
-- The other seven games: not started.
-- To pick this up again, set `GAMES` to `true` in `src/main.ts`, or add `?games` to the address to preview.
+Changes from the plan below:
+
+- Rounds last 40 to 80 seconds instead of about 40, because some games need more reading.
+- Farmer advisory has six plots instead of three. The wrong suggestion is an insect treatment chosen from one photo of the top of a leaf. Rain is part of the game itself.
+- Placement preparation ends with one interview question.
+- Not yet checked: a real Android phone, Safari on iPhone, screen reader users, and how hard the games feel to students.
 
 ## Decisions to confirm
 

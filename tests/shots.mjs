@@ -17,7 +17,7 @@ if (part === 'story') {
 await shot('world')
 await hit('[data-f=Government]'); await wait(1500); await shot('island')
 await hit('[data-list]'); await wait(400); await shot('list'); await page.keyboard.press('Escape')
-await hit('.mark[aria-label^="Grievance"]'); await page.waitForSelector('.lead'); await wait(7300); await shot('story1')
+await hit('.mark[aria-label*="Grievance"]'); await page.waitForSelector('.lead'); await wait(7300); await shot('story1')
 await hit('[data-a=next]'); await wait(8000); await shot('story2')
 await hit('[data-a=next]'); await wait(8000); await shot('story3')
 } else {

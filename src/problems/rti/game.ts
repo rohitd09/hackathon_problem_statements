@@ -49,7 +49,7 @@ export class RtiGame implements Game {
     this.rules.data.boxes.forEach((b, i) => {
       const [x, y, z] = boxAt(i), mesh = fileBox(BOX_COLOUR[b.division]); mesh.position.set(x, y, z); this.scene.add(mesh)
       const hot = this.host.hot.add(new Vector3(x, y + .52, z + .48), '', 'box', () => this.pull(i), on => { if (this.open !== i) this.slide(i, on ? .22 : 0) })
-      hot.el.innerHTML = `<b>${b.year}</b><span>${b.division}</span><i></i>`
+      hot.el.innerHTML = `<b>${b.year}</b> <span>${b.division}</span> <i></i>`
       this.boxes.push({ mesh, hot, tag: hot.el.lastElementChild as HTMLElement })
     })
     const p = this.paper.g; p.position.set(0, PAGE.y, PAGE.z); p.rotation.x = -Math.PI / 2; p.visible = false; this.scene.add(p)
@@ -74,7 +74,7 @@ export class RtiGame implements Game {
       mesh.visible = !gone; hot.show(!gone && at === undefined)
       tag.textContent = q !== undefined ? `Q${q + 1}` : away ? 'On loan' : ''
       hot.el.classList.toggle('sel', this.open === i); hot.el.classList.toggle('found', q !== undefined)
-      hot.el.setAttribute('aria-label', `Box ${b.year}, ${b.division}${away ? ', on loan' : ''}${q !== undefined ? `, answers question ${q + 1}` : ''}`)
+      hot.el.setAttribute('aria-label', `Box ${b.year}, ${b.division}${q !== undefined ? `, Q${q + 1} answer is here` : ''}${away ? ', on loan' : ''}`)
       if (at === undefined) this.slide(i, this.open === i ? .55 : 0)
     })
     const it = at === undefined ? undefined : r.items[at]

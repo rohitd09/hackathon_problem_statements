@@ -81,7 +81,7 @@ export class NgoGame extends GameBase<Office> {
     r.data.donors.forEach((d, i) => {
       const el = this.trays[i].el, sent = r.reported.has(d.id), n = r.filed(d.id)
       el.innerHTML = `<span>${sent ? '✓ ' : ''}${d.name}${sent ? '' : ` ${n}/3`}</span>`; el.classList.toggle('ok', sent); el.classList.toggle('match', r.known && want === d.id)
-      el.setAttribute('aria-label', `${d.name} folder. ${sent ? 'Report sent.' : `${n} of 3 papers.`}${r.known ? ` Wants: ${d.wants}.` : ''}`)
+      el.setAttribute('aria-label', `${d.name}${sent ? ' folder. Report sent.' : ` ${n}/3 papers in the folder.`}${r.known ? ` Wants: ${d.wants}.` : ''}`)
       if (sent && !this.marks[i].visible) { this.marks[i].visible = true; this.popIn(this.marks[i]) }
     })
     this.kids.forEach((c, i) => {

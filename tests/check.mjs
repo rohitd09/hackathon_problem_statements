@@ -21,7 +21,7 @@ if (part === 'keyboard') {
   const active = () => p.evaluate(() => ({ cls: document.activeElement.className, text: document.activeElement.textContent, label: document.activeElement.getAttribute('aria-label') }))
   const tabTo = async re => { for (let i = 0; i < 40; i++) { const a = await active(); if (re.test(`${a.label ?? ''} ${a.text} ${a.cls}`)) return true; await k('Tab') } return false }
   await p.goto(URL_ + '?games&debug&q=low'); await p.waitForSelector('.mark'); await p.waitForTimeout(500)
-  ok('reach landmark by Tab', await tabTo(/^Grievance/)); await k('Enter'); await p.waitForSelector('.lead')
+  ok('reach landmark by Tab', await tabTo(/^\d\. Grievance/)); await k('Enter'); await p.waitForSelector('.lead')
   await k('ArrowRight'); await p.waitForTimeout(700); await k('ArrowRight'); await p.waitForTimeout(700)
   ok('arrow keys turn story pages', (await p.locator('.part').innerText()) === 'Part 3 of 3')
   ok('reach Play by Tab', await tabTo(/Play the game/)); await k('Enter'); await p.waitForTimeout(900)
@@ -48,7 +48,7 @@ if (part === 'keyboard') {
   ok('both rounds completed by keyboard', r.every(x => x.done === 12), JSON.stringify(r.map(({ done, seconds, mistakes }) => ({ done, seconds: +seconds.toFixed(1), mistakes }))))
   ok('build text shown', (await p.locator('.result').innerText()).includes('Maps, ticketing, image analysis, SMS updates'))
   await tabTo(/Choose another/); await k('Enter'); await p.waitForTimeout(1200)
-  ok('focus returns to the landmark', /^Grievance/.test((await active()).label ?? '')); ok('no console errors', !logs.length, logs.join('; '))
+  ok('focus returns to the landmark', /^\d\. Grievance/.test((await active()).label ?? '')); ok('no console errors', !logs.length, logs.join('; '))
 }
 if (part === 'touch') {
   const c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), p = await c.newPage(), logs = watch(p)
@@ -82,7 +82,7 @@ if (part === 'fallback') {
   await q.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked') } }))
   await q.goto(URL_ + '?games&debug&q=low'); await q.waitForSelector('.mark'); await q.waitForTimeout(3500)
   await q.context().setOffline(true)
-  await q.locator('.mark[aria-label^="Grievance"]').click(); await q.waitForSelector('.lead', { timeout: 5000 }).catch(() => {})
+  await q.locator('.mark[aria-label*="Grievance"]').click(); await q.waitForSelector('.lead', { timeout: 5000 }).catch(() => {})
   ok('opens offline after load, storage blocked', await q.locator('.lead').count() === 1)
   await q.waitForTimeout(300); ok('reduced motion: shot opens on its final pose', await q.evaluate(() => capabl.flow.view.tl.progress() === 1))
   await q.screenshot({ path: 'shots/reduced.png' }); await q.goBack(); await q.waitForTimeout(1000)

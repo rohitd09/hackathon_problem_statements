@@ -12,11 +12,8 @@ import type { ProblemModule } from './shell/types'
 import { buildHtml, fade, toast } from './ui/dom'
 import { World, type Focus } from './world/world'
 
-/**
- * Games and 3D stories are on hold: every problem opens as text for now.
- * Set this to true to bring them back for everyone. Adding ?games to the address turns them on for one visit.
- */
-const GAMES = false || new URLSearchParams(location.search).has('games')
+/** Add ?text to the address to open every problem as plain text, without the 3D stories and games. */
+const GAMES = !new URLSearchParams(location.search).has('text')
 /** Each finished problem is its own download. */
 const modules: Record<string, () => Promise<{ default: ProblemModule }>> = {
   grievance: () => import('./problems/grievance'),
