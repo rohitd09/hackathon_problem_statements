@@ -19,7 +19,7 @@ export class PanchayatGame extends GameBase<Village> {
 
   constructor(host: Host) {
     super(host, new Village(rounds[host.round - 1], host.untimed), 7)
-    this.rig.set([0, 0, .1], [0, 13, 8.6], 1.12)
+    this.rig.set([0, 0, .1], [0, 13, 8.6], 1.2)
     const k = new Paper().box(10.4, .7, 10.4, C.white, [0, -.82, 0], [0, 0, 0], .2).box(10.1, .14, 10.1, C.yellowSoft, [0, -.14, 0], [0, 0, 0], .05)
     ;[...this.rules.data.map].forEach((c, i) => { const [x, , z] = at(i); if (c === '.') k.box(2.1, .05, 2.1, C.cream, [x, 0, z], [0, 0, 0], .02); else feature[c](k, x, z) })
     this.scene.add(k.mesh())

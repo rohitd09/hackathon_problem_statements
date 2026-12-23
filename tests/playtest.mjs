@@ -33,6 +33,7 @@ const layout = () => p.evaluate(() => {
   return out
 })
 async function round(no) {
+  await p.evaluate(i => { capabl.flow.results[i] = undefined }, no - 1)
   await act('[data-a=go]'); await wait(450); await shot(`r${no}-start`)
   const issues = new Set(), t0 = Date.now(); let moves = 0, stuck = 0
   while (Date.now() - t0 < 60000) {
@@ -48,7 +49,7 @@ async function round(no) {
     moves++; await wait(90)
     if (!m.judge && [1, 3, 5, 9].includes(moves)) { await wait(350); (await layout()).forEach(x => issues.add(x)); if (moves > 1) await shot(`r${no}-move${moves}`) }
   }
-  await wait(500)
+  await p.waitForFunction(i => capabl.flow.results[i], no - 1, { timeout: 6000 }).catch(() => {}); await wait(300)
   const r = await p.evaluate(i => capabl.flow.results[i], no - 1)
   ok(`round ${no} finished`, !!r && r.done === r.total && r.mistakes === 0 && (no === 1 || /caught/.test(r.notes[0])), JSON.stringify(r && { s: +r.seconds.toFixed(1), done: r.done, total: r.total, mistakes: r.mistakes, moves, notes: r.notes }))
   if (input !== 'mouse') ok(`round ${no} layout`, !issues.size, [...issues].join(' ; '))
