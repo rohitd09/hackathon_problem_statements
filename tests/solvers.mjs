@@ -1,6 +1,31 @@
 // Decide the next correct move by looking at the rules. Each function runs inside the page.
 // Returns { k } for a button, { power }, or null to wait.
 export const solvers = {
+  ngo: g => {
+    const r = g.rules
+    if (r.hands.length) return { k: 'hand:' + r.hands[0].child }
+    if (g.host.round === 2) {
+      if (!r.known) return { power: 'rag' }
+      if (!r.sorted) return { power: 'tools' }
+      if (r.draft().proposals.length) return { power: 'agent' }
+    }
+    const i = r.item
+    if (i) return { k: 'donor:' + i.donor }
+    return r.report ? { k: 'count:' + r.answer(r.report) } : null
+  },
+  farmer: g => {
+    const r = g.rules, dry = r.sky === 'dry'
+    if (g.host.round === 2) {
+      if (!r.guide) return { power: 'rag' }
+      if (!r.scanned) return { power: 'tools' }
+      if (r.draft().proposals.length) return { power: 'agent' }
+    }
+    const open = r.plots.filter(p => !p.done), can = p => dry || !['insect', 'leaf'].includes(p.fix), p = open.find(can)
+    if (!p) return null
+    if (g.pick !== p.id) return { k: g.pick === undefined ? 'plot:' + p.id : 'back' }
+    const clue = ['top', 'under', 'soil'].find(c => !p.seen.has(c))
+    return clue ? { k: 'clue:' + clue } : { k: 'do:' + p.fix }
+  },
   welfare: g => {
     const r = g.rules
     if (r.errands.length || r.path.length) return null

@@ -17,7 +17,7 @@ export const rounds: Round[] = [
     row('*SQL joins', 'Binary trees', '*Compare two months'), row('App animation', 'Memory puzzles', '*Build a dashboard'), row('Network cables', '*Explain a finding', 'Speed typing'),
   ], question: { ask: 'This sales chart drops in March. What do you say?', answers: [{ text: 'Name every chart type I know' }, { text: 'Ask what changed in March, then test each reason', right: true }, { text: 'Say the data must be wrong' }] } },
   { role: 'App designer', job: 'Talk to users, watch how they work, draw wireframes, check contrast, build prototypes, test them and explain design choices.', wrong: [3, 1], stones: [
-    row('*Talk to users', 'Basic SQL', '*Watch people work'), row('Tax rules', 'Stock charts', '*Draw wireframes'), row('Engine parts', '*Colour contrast', 'Server setup'),
-    row('*Clickable prototype', 'More coding puzzles', 'Motor drives'), row('*Test with five users', 'Data backups', 'Sales calls'), row('Speed typing', '*Explain a design', 'Long division'),
+    row('*Talk to users', 'Basic SQL', '*Observe users'), row('Tax rules', 'Stock charts', '*Draw wireframes'), row('Engine parts', '*Colour contrast', 'Server setup'),
+    row('*Clickable prototype', 'Coding puzzles', 'Motor drives'), row('*Test with five users', 'Data backups', 'Sales calls'), row('Speed typing', '*Explain a design', 'Long division'),
   ], question: { ask: 'Why did you put this button here?', answers: [{ text: 'Say that other apps do the same' }, { text: 'Say that it looks better there' }, { text: 'Show what users tried to do and where they looked', right: true }] } },
 ]

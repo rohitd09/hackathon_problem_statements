@@ -21,6 +21,8 @@ const GAMES = false || new URLSearchParams(location.search).has('games')
 const modules: Record<string, () => Promise<{ default: ProblemModule }>> = {
   grievance: () => import('./problems/grievance'),
   rti: () => import('./problems/rti'),
+  ngo: () => import('./problems/ngo'),
+  farmer: () => import('./problems/farmer'),
   welfare: () => import('./problems/welfare'),
   placement: () => import('./problems/placement'),
   early: () => import('./problems/early'),
